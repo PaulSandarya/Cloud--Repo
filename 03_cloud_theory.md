@@ -1,7 +1,4 @@
-# Cloud Guide: Theory
-
-Companion file: `04_cloud_practical.md`. Examples lean on AWS, with Azure and Google Cloud equivalents.
-
+# Cloud Guide: 
 ## 1. What is cloud computing?
 
 On-demand computing resources delivered over a network and billed by use.
