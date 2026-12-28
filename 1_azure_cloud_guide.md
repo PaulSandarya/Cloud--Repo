@@ -1,14 +1,7 @@
-# 1. Microsoft Azure Guide
+# 1. Microsoft 
 
 # Part A: Theory
 
-## Resource hierarchy
-Management groups → Subscriptions → Resource groups → Resources
-
-- **Subscription:** billing and quota boundary.
-- **Resource group:** container for resources that share a lifecycle. Deleting it deletes its contents.
-- **Azure Resource Manager (ARM):** the management layer behind the portal, CLI and templates.
-- **Bicep:** Azure's concise infrastructure-as-code language, compiled to ARM templates.
 
 ## Global infrastructure
 Regions contain datacentres. Many regions offer **Availability Zones**. Some regions are paired for disaster recovery features.
