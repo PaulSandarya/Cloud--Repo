@@ -1,6 +1,4 @@
-# Cloud Guide: Practical (AWS)
-
-> **Cost warning:** these labs can create billable resources. Check your account's free plan or credits, set a budget alert first, and run the cleanup step after every lab.
+# Cloud Guide: 
 
 **You need:** an AWS account, AWS CLI v2, Docker, Terraform, AWS SAM CLI and kubectl (with kind for a local cluster).
 
@@ -360,45 +358,4 @@ jobs:
 
 This uses OIDC, so no access keys are stored. First create the GitHub OIDC provider in IAM and a role whose trust policy is limited to your repository and branch.
 
-## Lab 8: Managed database (RDS)
 
-```bash
-aws rds create-db-instance \
-  --db-instance-identifier lab-pg \
-  --engine postgres \
-  --db-instance-class db.t4g.micro \
-  --allocated-storage 20 \
-  --master-username dbadmin \
-  --manage-master-user-password \
-  --storage-encrypted \
-  --no-publicly-accessible
-
-aws rds wait db-instance-available --db-instance-identifier lab-pg
-
-# Cleanup
-aws rds delete-db-instance --db-instance-identifier lab-pg \
-  --skip-final-snapshot --delete-automated-backups
-```
-
-The instance is private, so connect from a resource inside the same VPC. Skip the final snapshot only for throwaway data.
-
-## Lab 9: Monitoring
-
-```bash
-aws cloudwatch put-metric-alarm \
-  --alarm-name lab-high-cpu \
-  --namespace AWS/EC2 --metric-name CPUUtilization \
-  --dimensions Name=InstanceId,Value=i-REPLACE_ME \
-  --statistic Average --period 300 --evaluation-periods 2 \
-  --threshold 80 --comparison-operator GreaterThanThreshold
-
-aws cloudwatch delete-alarms --alarm-names lab-high-cpu
-```
-
-Add `--alarm-actions <SNS topic ARN>` to receive notifications.
-
-## Practice projects
-1. Add delete and update routes to the notes API.
-2. Extend Lab 3 with a load balancer and an Auto Scaling group across two zones.
-3. Deploy the container to ECS Fargate.
-4. Move Terraform state to an encrypted S3 backend with locking.
