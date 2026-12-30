@@ -1,13 +1,5 @@
 # Cloud Interview Questions and Answers: AWS, Azure and GCP
 
-**Total questions: 310**
-
-- Cloud Fundamentals
-- Amazon Web Services (AWS)
-- Microsoft Azure
-- Google Cloud Platform (GCP)
-- Cross-Cloud, DevOps and Operations
-- Scenario-Based Questions
 
 ## Cloud Fundamentals
 
