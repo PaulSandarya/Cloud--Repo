@@ -1,6 +1,5 @@
 # Cloud Study Guide: AWS, Azure and GCP
 
-Use this with the question bank: study a chapter, then answer that section's questions aloud before reading the answers.
 
 ## Contents
 1. Study plan
@@ -21,9 +20,6 @@ Use this with the question bank: study a chapter, then answer that section's que
 16. Migration
 17. AI services
 18. Architecture case studies
-19. Troubleshooting
-20. Hands-on labs
-21. Interview technique and revision sheet
 
 ---
 
@@ -407,50 +403,4 @@ Use this method: **requirements → estimates → design → data → failure mo
 
 ---
 
-## 19. Troubleshooting
-
-Method: define the symptom and scope → check what changed → read metrics and logs → test layer by layer → mitigate → find the root cause.
-
-| Symptom | Check first |
-|---|---|
-| Connection timeout | Routes, firewall rules, listening port |
-| Access denied | Identity in use, policies, explicit denies, guardrails |
-| HTTP 502 / 503 / 504 | Bad backend response / no capacity or unavailable / backend too slow |
-| Slow application | Traces, database queries, saturation, dependencies |
-| Cost spike | Billing by service, region and resource; compromise |
-
----
-
-## 20. Hands-on labs
-
-Use a free tier or trial, set a budget alert first, and delete resources afterwards. Some of these services can incur charges.
-
-1. **Web server:** create a network and a VM, serve a page, then lock down the firewall.
-2. **High availability:** put two or more VMs behind a load balancer and stop one.
-3. **Serverless:** upload a file to storage and process it with a function.
-4. **Containers:** build an image and run it on Cloud Run, Container Apps or ECS.
-5. **IaC and CI/CD:** recreate lab 1 with Terraform and deploy it from a pipeline without stored keys.
-6. **Observability:** add a dashboard and an alert, then trigger a failure.
-
----
-
-## 21. Interview technique and revision sheet
-
-**Answer structure:** define it → say when to use it → give a trade-off → add your example.
-
-For design questions, ask about requirements before drawing. For experience questions, use situation, task, action, result. If you do not know something, say so and explain how you would find out.
-
-### Night-before revision
-- IaaS, PaaS, SaaS and shared responsibility
-- High availability vs disaster recovery; RPO vs RTO
-- Public vs private subnet; L4 vs L7
-- Stateful vs stateless firewall
-- Roles, managed identities and service accounts
-- Object vs block vs file storage
-- SQL vs NoSQL; replica vs standby
-- Queue vs publish-subscribe vs stream
-- Container vs VM; readiness vs liveness
-- Blue-green vs canary vs rolling
-
-### Further study
-AWS Skill Builder, Microsoft Learn and Google Skills offer official training. Certifications that match this level include AWS Solutions Architect Associate, Azure Administrator (AZ-104) and Google Associate Cloud Engineer. Check each provider's current exam guide.
+]
